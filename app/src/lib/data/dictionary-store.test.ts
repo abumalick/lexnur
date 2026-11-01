@@ -8,6 +8,13 @@ import { nodeDriver } from '../sql/node-driver';
 import { fixtureInstalled, resolveFixture } from '../test/fixtures';
 import { DictionaryStore, dirOfLanguage, scriptsOfLanguage } from './dictionary-store';
 
+// Test databases need no durability; skipping fsync keeps these tests fast when the disk is busy.
+function scratchDb(file: string) {
+  const db = new DatabaseSync(file);
+  db.exec('PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF;');
+  return db;
+}
+
 let store: DictionaryStore;
 const ALL = { kind: 'all' } as const;
 const one = (id: string) => ({ kind: 'one', id }) as const;
@@ -189,7 +196,7 @@ describe('package schemas', () => {
 
   it('reads a schema-2 alias row through the body it shares', async () => {
     const file = tempFile('alias.sqlite');
-    const db = new DatabaseSync(file);
+    const db = scratchDb(file);
     db.exec(`ATTACH '${(await resolveFixture('wiktionary-en.sqlite')).replaceAll("'", "''")}' AS f;
       CREATE TABLE meta AS SELECT * FROM f.meta;
       CREATE TABLE body_dict AS SELECT * FROM f.body_dict;`);
@@ -208,7 +215,7 @@ describe('package schemas', () => {
 
   it('treats a package with an unknown schema as broken', async () => {
     const file = tempFile('future.sqlite');
-    const db = new DatabaseSync(file);
+    const db = scratchDb(file);
     db.exec("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT); INSERT INTO meta VALUES ('schema_version', '3');");
     db.close();
     const s = new DictionaryStore(nodeDriver, async () => file);
@@ -223,7 +230,7 @@ describe('homographs', () => {
     const base = resolve(import.meta.dirname, '../../../../.tmp');
     mkdirSync(base, { recursive: true });
     const file = join(mkdtempSync(join(base, 'store-test-')), 'h.sqlite');
-    const db = new DatabaseSync(file);
+    const db = scratchDb(file);
     db.exec(`CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
       CREATE TABLE entry(id INTEGER PRIMARY KEY, headword TEXT NOT NULL, search_key TEXT NOT NULL, pos TEXT, root TEXT, gloss TEXT, sort_order INTEGER NOT NULL, body TEXT NOT NULL);
       INSERT INTO meta VALUES ('schema_version', '1');`);
