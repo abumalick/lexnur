@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { ENTRY_SQL, isSupportedSchema, prefixSql } from '@lexnur/core';
@@ -16,13 +16,21 @@ const SHELL = join(DIR, 'sqlite3');
 function ensureShell(): string {
   if (existsSync(SHELL)) return SHELL;
   mkdirSync(DIR, { recursive: true });
-  const zip = join(DIR, 'amalgamation.zip');
-  execFileSync('curl', ['-sfL', ZIP_URL, '-o', zip]);
-  const sha = execFileSync('sha256sum', [zip], { encoding: 'utf8' }).split(' ')[0];
-  if (sha !== ZIP_SHA256) throw new Error(`${ZIP_URL}: sha256 ${sha}`);
-  execFileSync('unzip', ['-oq', zip, '-d', DIR]);
-  const src = join(DIR, 'sqlite-amalgamation-3360000');
-  execFileSync('cc', ['-O2', '-DSQLITE_THREADSAFE=0', join(src, 'shell.c'), join(src, 'sqlite3.c'), '-o', SHELL, '-ldl', '-lm']);
+  // Parallel test workers can all build at once: each builds in its own directory and renames the
+  // finished binary into place, so SHELL only ever exists complete.
+  const work = mkdtempSync(join(DIR, 'build-'));
+  try {
+    const zip = join(work, 'amalgamation.zip');
+    execFileSync('curl', ['-sfL', ZIP_URL, '-o', zip]);
+    const sha = execFileSync('sha256sum', [zip], { encoding: 'utf8' }).split(' ')[0];
+    if (sha !== ZIP_SHA256) throw new Error(`${ZIP_URL}: sha256 ${sha}`);
+    execFileSync('unzip', ['-oq', zip, '-d', work]);
+    const src = join(work, 'sqlite-amalgamation-3360000');
+    execFileSync('cc', ['-O2', '-DSQLITE_THREADSAFE=0', join(src, 'shell.c'), join(src, 'sqlite3.c'), '-o', join(work, 'sqlite3'), '-ldl', '-lm']);
+    renameSync(join(work, 'sqlite3'), SHELL);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
   return SHELL;
 }
 
