@@ -75,6 +75,7 @@
   "settings.clear_history_confirm": "مسح كل عمليات البحث الأخيرة؟", "settings.dictionaries": "القواميس",
   "settings.sources": "المصادر والتراخيص", "settings.about": "حول التطبيق", "settings.about_line": "بلا إعلانات. بلا تتبع. يعمل بلا إنترنت.",
   "settings.version": "الإصدار {version}",
+  "settings.share": "مشاركة Lexnur", "settings.share_text": "Lexnur — قواميس مجانية تعمل دون اتصال على أندرويد وiOS: https://lexnur.com",
   "sources.title": "المصادر والتراخيص", "sources.app": "تطبيق Lexnur",
   "sources.app_body": "بُني التطبيق باستخدام Svelte وCapacitor وSQLite وzstd، وهي برمجيات مفتوحة المصدر تخضع لتراخيصها (MIT وBSD وApache 2.0 والملكية العامة).",
   "pos.noun": "اسم", "pos.verb": "فعل", "pos.adj": "صفة", "pos.adjective": "صفة", "pos.adv": "ظرف", "pos.adverb": "ظرف",

@@ -75,6 +75,7 @@
   "settings.clear_history_confirm": "Clear all recent searches?", "settings.dictionaries": "Dictionaries",
   "settings.sources": "Sources & licences", "settings.about": "About", "settings.about_line": "No ads. No tracking. Works offline.",
   "settings.version": "Version {version}",
+  "settings.share": "Share Lexnur", "settings.share_text": "Lexnur — free offline dictionaries for Android and iOS: https://lexnur.com",
   "sources.title": "Sources & licences", "sources.app": "Lexnur app",
   "sources.app_body": "The app is built with Svelte, Capacitor, SQLite and zstd, open-source software under their own licences (MIT, BSD, Apache 2.0 and public domain).",
   "pos.noun": "noun", "pos.verb": "verb", "pos.adj": "adjective", "pos.adjective": "adjective", "pos.adv": "adverb", "pos.adverb": "adverb",

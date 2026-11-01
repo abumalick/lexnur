@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { makeTestContext } from '../test/context';
 import SettingsScreen from './SettingsScreen.svelte';
@@ -47,6 +47,22 @@ describe('SettingsScreen', () => {
     render(SettingsScreen, { props: { route: { name: 'settings' } }, context });
     expect(await screen.findByText('Version test')).toBeTruthy();
     expect(screen.getByText('No ads. No tracking. Works offline.')).toBeTruthy();
+  });
+
+  it('shares a lexnur.com link', async () => {
+    const share = vi.fn(async () => {});
+    const { context } = await makeTestContext({ platform: { share } });
+    render(SettingsScreen, { props: { route: { name: 'settings' } }, context });
+    await fireEvent.click(screen.getByRole('button', { name: 'Share Lexnur' }));
+    await waitFor(() => expect(share).toHaveBeenCalledWith({ title: 'Lexnur', text: expect.stringContaining('https://lexnur.com') }));
+  });
+
+  it('ignores a cancelled share', async () => {
+    const share = vi.fn(async () => { throw new Error('cancelled'); });
+    const { context } = await makeTestContext({ platform: { share } });
+    render(SettingsScreen, { props: { route: { name: 'settings' } }, context });
+    await fireEvent.click(screen.getByRole('button', { name: 'Share Lexnur' }));
+    await waitFor(() => expect(share).toHaveBeenCalled());
   });
 });
 
