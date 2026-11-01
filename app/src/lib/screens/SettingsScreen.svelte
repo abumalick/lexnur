@@ -13,6 +13,10 @@
   let confirmClear = $state(false);
   onMount(async () => { version = await platform.appVersion(); });
 
+  async function shareApp() {
+    try { await platform.share({ title: 'Lexnur', text: $i18n.t('settings.share_text') }); } catch { /* a cancelled share sheet rejects */ }
+  }
+
   const set = (patch: Partial<SettingsData>) => settings.update(patch);
   const themes = ['system', 'light', 'dark'] as const;
   const languages = ['system', 'en', 'ar'] as const;
@@ -64,6 +68,7 @@
   <fieldset><legend>{$i18n.t('settings.about')}</legend>
     <p>{$i18n.t('settings.version', { version })}</p>
     <p>{$i18n.t('settings.about_line')}</p>
+    <button class="row" onclick={shareApp}>{$i18n.t('settings.share')}</button>
   </fieldset>
 </div>
 

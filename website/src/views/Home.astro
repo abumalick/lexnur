@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { type Lang, pathFor, ui } from "../i18n";
+import { APP_STORE_URL, type Lang, PLAY_URL, pathFor, ui } from "../i18n";
 
 const { lang } = Astro.props as { lang: Lang };
 
@@ -15,6 +15,9 @@ const content = {
       ["Fast search", "Results and autocomplete suggestions appear as you type."],
       ["Private and free", "No account, no ads, no tracking."],
     ],
+    install: "Install the app",
+    play: "Get it on Google Play",
+    appStore: "Download on the App Store",
     links: "Read the privacy policy or get support:",
   },
   ar: {
@@ -27,6 +30,9 @@ const content = {
       ["بحث سريع", "تظهر النتائج واقتراحات الإكمال التلقائي أثناء الكتابة."],
       ["خاص ومجاني", "بلا حساب، وبلا إعلانات، وبلا تتبّع."],
     ],
+    install: "ثبّت التطبيق",
+    play: "احصل عليه من Google Play",
+    appStore: "حمّله من App Store",
     links: "اطّلع على سياسة الخصوصية أو تواصل مع الدعم:",
   },
 }[lang];
@@ -43,6 +49,13 @@ const content = {
       </section>
     ))}
   </div>
+  <section class="cta">
+    <h2>{content.install}</h2>
+    <div class="store-links">
+      <a href={PLAY_URL}>{content.play}</a>
+      <a href={APP_STORE_URL}>{content.appStore}</a>
+    </div>
+  </section>
   <p class="muted">
     {content.links}
     <a href={pathFor(lang, "privacy")}>{ui[lang].nav.privacy}</a> ·

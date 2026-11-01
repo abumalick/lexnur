@@ -20,7 +20,7 @@ describe('splitLinks', () => {
 describe('share and gloss', () => {
   const body: Body = { v: 1, senses: [{ gloss: 'went', formOf: 'go' }, { gloss: 'to write' }] };
   it('uses the first non-inflection gloss', () => expect(firstGloss(body)).toBe('to write'));
-  it('builds plain share text with attribution', () => {
-    expect(shareText('كَتَبَ', body, 'Wiktionary Arabic–English', 'CC BY-SA 4.0')).toBe('كَتَبَ\nto write\n\nWiktionary Arabic–English · CC BY-SA 4.0');
+  it('builds plain share text with attribution and a lexnur.com link', () => {
+    expect(shareText('كَتَبَ', body, 'Wiktionary Arabic–English', 'CC BY-SA 4.0')).toBe('كَتَبَ\nto write\n\nWiktionary Arabic–English · CC BY-SA 4.0\nhttps://lexnur.com');
   });
 });

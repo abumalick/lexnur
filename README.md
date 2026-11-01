@@ -2,7 +2,7 @@
 
 Free offline dictionaries for Android and iOS: pick monolingual or translation dictionaries, download them once, and look words up without a connection. English, Arabic, French, Japanese and Chinese.
 
-<a href="https://play.google.com/store/apps/details?id=com.lexnur">Get it on Google Play</a> · App Store version coming soon · https://lexnur.com
+<a href="https://play.google.com/store/apps/details?id=com.lexnur">Get it on Google Play</a> · <a href="https://apps.apple.com/app/id6821428048">Download on the App Store</a> · https://lexnur.com
 
 <table>
   <tr>

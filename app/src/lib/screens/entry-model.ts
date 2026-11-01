@@ -26,7 +26,9 @@ export function firstGloss(body: Body): string | null {
   return body.senses.find((s) => !s.formOf)?.gloss ?? body.senses[0]?.gloss ?? null;
 }
 
+const SITE_URL = 'https://lexnur.com';
+
 export function shareText(headword: string, body: Body, dictTitle: string, license: string): string {
   const g = firstGloss(body);
-  return [headword, ...(g ? [g] : []), '', `${dictTitle} · ${license}`].join('\n');
+  return [headword, ...(g ? [g] : []), '', `${dictTitle} · ${license}`, SITE_URL].join('\n');
 }
